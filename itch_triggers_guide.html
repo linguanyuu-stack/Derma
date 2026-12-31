@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>為什麼熱水、辣食、晚上睡覺特別容易癢？互動機轉圖解</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-btn-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2">
+      <div class="inline-flex items-center gap-2 text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+        中醫診所雙用圖解｜Herrero-Fernandez 2022・Lavery 2016・Sikand 2009・Cevikbas 2014
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">為什麼「熱水、辣的、晚上睡覺」特別容易癢？</h1>
+      <p class="text-sm text-[var(--muted-foreground)]">
+        其實這三件事都在按同一個警報開關：<strong class="text-[var(--foreground)]">神經上的「熱辣警報器」TRPV1 被打開</strong>、
+        <strong class="text-[var(--foreground)]">皮膚保護牆漏水（TEWL 暴增）</strong>、以及<strong class="text-[var(--foreground)]">晚上身體內建的「天然類固醇煞車」下班</strong>。
+      </p>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1">
+      <button id="t-hot" onclick="showTab('hot')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] transition tab-btn-active">🔥 碰熱水（TEWL 暴增）</button>
+      <button id="t-spicy" onclick="showTab('spicy')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] transition">🌶️ 吃辣的（共用 TRPV1）</button>
+      <button id="t-night" onclick="showTab('night')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] transition">🌙 晚上睡覺（晝夜節律）</button>
+      <button id="t-action" onclick="showTab('action')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] transition">✅ 滅火實戰對策</button>
+    </nav>
+
+    <!-- Panel 1: Hot Water -->
+    <section id="p-hot" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">碰熱水：當下「燙到麻」很爽，洗完卻更癢更乾！</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          實證研究（Herrero-Fernandez et al., 2022，<em>J Clin Med</em>，n=50 健康成人）實測發現：
+          <strong class="text-[var(--foreground)]">熱水會讓皮膚經皮水分散失（TEWL）飆升超過 2.2 倍</strong>，還會讓皮膚變紅、變偏鹼！
+        </p>
+      </div>
+
+      <!-- TEWL Bar Chart SVG -->
+      <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-4 overflow-x-auto">
+        <div class="text-xs font-semibold mb-2 text-[var(--foreground)]">皮膚漏水程度比較（TEWL，g·h⁻¹·m⁻²；數值越高＝保護牆越漏）</div>
+        <svg viewBox="0 0 600 190" class="w-full min-w-[420px] h-auto" role="img" aria-label="TEWL comparison before water, cold water, hot water">
+          <!-- Baseline -->
+          <text x="150" y="42" text-anchor="end" font-size="13" fill="currentColor">碰水前（基準）</text>
+          <rect x="165" y="25" width="160" height="26" rx="6" fill="#64748b" opacity="0.75"/>
+          <text x="335" y="43" font-size="13" font-weight="700" fill="currentColor">25.75</text>
+
+          <!-- Cold water -->
+          <text x="150" y="92" text-anchor="end" font-size="13" fill="currentColor">冷水浸泡後</text>
+          <rect x="165" y="75" width="217" height="26" rx="6" fill="#3b82f6" opacity="0.85"/>
+          <text x="392" y="93" font-size="13" font-weight="700" fill="#2563eb">34.96 (+36%)</text>
+
+          <!-- Hot water -->
+          <text x="150" y="142" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">熱水浸泡後</text>
+          <rect x="165" y="125" width="364" height="26" rx="6" fill="#ef4444" opacity="0.9"/>
+          <text x="538" y="143" font-size="13" font-weight="700" fill="#dc2626">58.58</text>
+
+          <text x="165" y="175" font-size="11.5" fill="#64748b">熱水 vs. 基準：暴增 2.27 倍（p &lt; 0.001）｜熱水 vs. 冷水：顯著更傷屏障（p &lt; 0.001）</text>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+          <div class="font-bold text-[var(--error)]">1. 先爽後慘（越燙越癢）</div>
+          <p class="text-[var(--muted-foreground)]">熱痛訊號短暫蓋過癢感（像「以毒攻毒」），但熱水同時洗掉表皮保護油脂、讓皮膚微血管擴張充血。</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+          <div class="font-bold text-[var(--warning)]">2. 光接觸 44°C 就漏水</div>
+          <p class="text-[var(--muted-foreground)]">同研究實測 <strong>44°C 乾接觸（TempTest）</strong> 也會讓 TEWL（7.99→9.98）與紅斑（209→228 AU）上升；4°C 冷接觸則無此傷害。</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+          <div class="font-bold text-[var(--primary)]">3. pH 偏鹼＋皮膚泛紅</div>
+          <p class="text-[var(--muted-foreground)]">熱水後皮膚 pH 從 6.33 升至 6.65（酸性保護膜變弱），紅斑指標從 249.45 飆至 286.34 AU。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Spicy Food -->
+    <section id="p-spicy" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">吃到辣的：大腦以為你「被熱水燙到了」！</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          辣椒素（Capsaicin）跟高溫熱刺激按下的是<strong class="text-[var(--foreground)]">神經上同一顆開關：TRPV1 受體</strong>。
+          而且研究證實，免疫細胞放出的過敏發炎因子 <strong>IL-31</strong> 也接在同一群 TRPV1 神經元上！
+        </p>
+      </div>
+
+      <!-- Shared TRPV1 Diagram SVG -->
+      <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 640 205" class="w-full min-w-[480px] h-auto" role="img" aria-label="Shared TRPV1 pathway for heat, capsaicin, and IL-31">
+          <!-- Left triggers -->
+          <rect x="16" y="18" width="145" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="88" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">高溫熱水／熱敷</text>
+          <text x="88" y="54" text-anchor="middle" font-size="11" fill="#7f1d1d">熱刺激（如 ≥42–44°C）</text>
+
+          <rect x="16" y="80" width="145" height="44" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="88" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">辣椒／麻辣鍋</text>
+          <text x="88" y="116" text-anchor="middle" font-size="11" fill="#7c2d12">辣椒素 Capsaicin</text>
+
+          <rect x="16" y="142" width="145" height="44" rx="10" fill="#fef3c7" stroke="#ca8a04" stroke-width="1.5"/>
+          <text x="88" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#854d0e">過敏發炎體質</text>
+          <text x="88" y="178" text-anchor="middle" font-size="11" fill="#713f12">IL-31 / 組織胺</text>
+
+          <!-- Arrows to TRPV1 -->
+          <path d="M161,40 L225,94" stroke="#dc2626" stroke-width="2" fill="none"/>
+          <path d="M161,102 L225,102" stroke="#ea580c" stroke-width="2" fill="none"/>
+          <path d="M161,164 L225,110" stroke="#ca8a04" stroke-width="2" fill="none"/>
+
+          <!-- TRPV1 Hub -->
+          <rect x="225" y="64" width="170" height="76" rx="14" fill="#1e293b" stroke="#f97316" stroke-width="2.5"/>
+          <text x="310" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#fdba74">TRPV1 受體通道</text>
+          <text x="310" y="112" text-anchor="middle" font-size="11.5" fill="#e2e8f0">「熱・辣・癢」共用警報器</text>
+          <text x="310" y="128" text-anchor="middle" font-size="10.5" fill="#94a3b8">（常與 TRPA1 協同）</text>
+
+          <!-- Arrow to outcome -->
+          <path d="M395,102 L440,102" stroke="#f97316" stroke-width="2.5"/>
+
+          <!-- Outcomes -->
+          <rect x="440" y="28" width="184" height="148" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="532" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">皮膚與大腦結果</text>
+          <text x="456" y="80" font-size="12" fill="#334155">• 皮膚血管擴張、發熱發紅</text>
+          <text x="456" y="103" font-size="12" fill="#334155">• 刺痛＋灼熱＋發癢感同步升</text>
+          <text x="456" y="126" font-size="12" fill="#334155">• 觸覺變敏感（輕碰就想抓）</text>
+          <text x="456" y="149" font-size="12" fill="#334155">• 容易冒紅疹／風團（flare）</text>
+        </svg>
+      </div>
+
+      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong class="text-[var(--foreground)]">實證註解：</strong>
+        <strong>Sikand 等人（2009，<em>Pain</em>）</strong>證實，辣椒素與組織胺一樣會依劑量同時誘發癢感、刺痛、灼熱感與周圍敏感反應（wheal/flare）；
+        <strong>Cevikbas 等人（2014，<em>J Allergy Clin Immunol</em>）</strong>也證實，人類與小鼠感覺神經元的 IL-31 受體高度表現於 TRPV1 神經元上，缺少 TRPV1/TRPA1 時癢感便會明顯下降。
+        加上台灣常見的麻辣鍋、泡菜、沙茶醬、酒類常伴隨<strong>發熱流汗與血管擴張</strong>，對本來就在發炎的濕疹／蕁麻疹簡直是「提油救火」！
+      </p>
+    </section>
+
+    <!-- Panel 3: Nighttime -->
+    <section id="p-night" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">晚上睡覺特別癢：4 個夜間開關同時被打開！</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Lavery 等人（2016，<em>Int J Mol Sci</em>）指出：慢性癢患者中有高達 <strong class="text-[var(--foreground)]">76%</strong>（其機構觀察 n=150）有夜間發癢問題，且最常在<strong class="text-[var(--foreground)]">淺眠期 N1、N2（及 REM）</strong>癢到抓醒，深睡期 N3 最少。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+          <div class="text-sm font-bold text-[var(--error)]">1. 內建「天然煞車」皮質醇最低點</div>
+          <p class="text-[var(--muted-foreground)]">腎上腺分泌的皮質醇（Cortisol）早上最高、幫你壓住發炎；<strong>傍晚到半夜降到谷底</strong>，抗發炎煞車下班，癢感自然大反撲。</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+          <div class="text-sm font-bold text-[var(--warning)]">2. 棉被悶住＋皮膚自動升溫散熱</div>
+          <p class="text-[var(--muted-foreground)]">進入非快速動眼（NREM）睡眠時，下視丘會調低體溫設定點，身體靠<strong>周邊血管擴張、增加皮膚血流散熱</strong>，表皮一熱就更癢。</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+          <div class="text-sm font-bold text-[var(--primary)]">3. 夜間屏障漏水（TEWL 升高）</div>
+          <p class="text-[var(--muted-foreground)]">晚上經皮水分散失（TEWL）本來就會增加，皮膚更乾、保護力更弱，致癢因子更容易鑽進去。</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+          <div class="text-sm font-bold text-[var(--foreground)]">4. 白天分心結束＋淺眠期 N1/N2 最敏感</div>
+          <p class="text-[var(--muted-foreground)]">白天上班滑手機有雜訊蓋過癢感；躺上床安靜下來後大腦只剩皮膚的訊號。而且多數抓癢都發生在淺眠 N1、N2，一抓就把自己吵醒！</p>
+        </div>
+      </div>
+
+      <!-- Circadian schematic SVG -->
+      <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-4 overflow-x-auto">
+        <div class="text-xs font-semibold mb-2">24 小時晝夜節律概念圖（早上壓得住 → 晚上防線全開）</div>
+        <svg viewBox="0 0 600 130" class="w-full min-w-[420px] h-auto" role="img" aria-label="Circadian cortisol vs itch factors">
+          <line x1="40" y1="100" x2="570" y2="100" stroke="#94a3b8" stroke-width="1"/>
+          <text x="80" y="118" font-size="11.5" fill="#64748b" text-anchor="middle">06:00 早上</text>
+          <text x="220" y="118" font-size="11.5" fill="#64748b" text-anchor="middle">12:00 中午</text>
+          <text x="360" y="118" font-size="11.5" fill="#64748b" text-anchor="middle">18:00 傍晚</text>
+          <text x="500" y="118" font-size="11.5" fill="#dc2626" font-weight="700" text-anchor="middle">00:00 半夜</text>
+          <!-- Cortisol curve (high morning, trough night) -->
+          <path d="M 40,28 Q 100,15 170,42 T 340,76 T 510,90 L 570,84" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="95" y="20" font-size="11" fill="#2563eb" font-weight="700">皮質醇（抗發炎煞車）</text>
+          <!-- Itch/TEWL/skin temp curve (low morning, high night) -->
+          <path d="M 40,86 Q 160,82 280,68 T 470,30 L 570,28" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5,3"/>
+          <text x="480" y="22" font-size="11" fill="#dc2626" font-weight="700">皮膚散熱・TEWL・癢感↑</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Panel 4: Actionable Tips -->
+    <section id="p-action" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+      <h2 class="text-lg font-bold">今晚就能做的滅火對策：❌ 踩坑 vs. ✅ 升級（有做有加分！）</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm border-collapse min-w-[540px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3">日常情境</th>
+              <th class="py-2 pr-3">❌ 越做越癢的習慣</th>
+              <th class="py-2">✅ 溫柔滅火升級法</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">洗澡／洗手水溫</td>
+              <td class="py-2.5 pr-3 text-[var(--error)]">用燙到冒煙的熱水沖癢處</td>
+              <td class="py-2.5 text-[var(--success)]">改用<strong>溫涼水</strong>，縮短沖洗時間，洗完<strong>輕拍乾立刻擦乳液／凡士林</strong></td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">半夜突然發癢</td>
+              <td class="py-2.5 pr-3 text-[var(--error)]">指甲瘋狂摳抓、蓋厚悶被子</td>
+              <td class="py-2.5 text-[var(--success)]"><strong>冷敷／冰涼毛巾敷 5–10 分鐘</strong>（4°C 不傷屏障），用「輕拍」取代「抓」</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">外食與宵夜</td>
+              <td class="py-2.5 pr-3 text-[var(--error)]">麻辣鍋＋酒精＋熱湯喝到爆汗</td>
+              <td class="py-2.5 text-[var(--success)]">發作期先降辣度、避開酒精，湯頭選清湯或溫和調味</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">臥室環境</td>
+              <td class="py-2.5 pr-3 text-[var(--error)]">悶熱不透氣、化纖厚毯直接貼皮</td>
+              <td class="py-2.5 text-[var(--success)]">維持房間涼爽微通風，貼身選<strong>純棉透氣</strong>睡衣床單</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="p-3.5 rounded-lg border border-[var(--error)]/40 bg-[var(--error)]/10 text-xs space-y-1">
+        <div class="font-bold text-[var(--error)]">🚨 什麼時候不能只擦乳液？（全身性紅旗警訊）</div>
+        <p class="text-[var(--foreground)]">若「<strong>無明顯皮疹卻長期夜間劇癢</strong>」，且合併<strong>眼白／皮膚發黃（黃疸）、尿變茶色、不明原因發燒或夜間盜汗、半年非自願體重減輕 &gt;5%、頸部／腋下摸到無痛硬結節</strong>，務必盡早就醫抽血排查肝膽、腎臟、甲狀腺或血液淋巴等系統性原因！</p>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] border-t border-[var(--card-border)] pt-3 space-y-1">
+      <p><strong>實證文獻：</strong></p>
+      <p>1. Herrero-Fernandez M et al. (2022) <em>J Clin Med</em> 11(2):298. PMCID: PMC8778033（OA 全文核驗）</p>
+      <p>2. Lavery MJ et al. (2016) <em>Int J Mol Sci</em> 17(3):425. PMCID: PMC4813276（OA 全文核驗）</p>
+      <p>3. Sikand P et al. (2009) <em>Pain</em> 144(1-2):66-75. PMID: 19423224（PubMed 官方摘要核驗・待調閱）</p>
+      <p>4. Cevikbas F et al. (2014) <em>J Allergy Clin Immunol</em> 133(2):448-460. PMID: 24373353（PubMed 官方摘要核驗・待調閱）</p>
+    </footer>
+  </div>
+
+  <script>
+    function showTab(id) {
+      ['hot','spicy','night','action'].forEach(t => {
+        document.getElementById('p-'+t).classList.toggle('hidden', t !== id);
+        const btn = document.getElementById('t-'+t);
+        btn.className = 'px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] transition ' + (t === id ? 'tab-btn-active' : 'bg-[var(--card)]');
+      });
+    }
+  </script>
+</body>
+</html>
