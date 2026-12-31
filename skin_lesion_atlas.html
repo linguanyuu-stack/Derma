@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>皮膚病灶臨床與衛教雙用圖解手冊（ILDS 2016 實證版）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .svg-box svg { width: 100%; height: auto; display: block; border-radius: 0.5rem; }
+    .badge-wound { background: color-mix(in srgb, var(--error) 16%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); }
+    .badge-potential { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
+    .badge-intact { background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+    .badge-healed { background: color-mix(in srgb, var(--chart-2, var(--accent)) 16%, transparent); color: var(--link, var(--primary)); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+    .tab-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .chip-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="inline-flex items-center gap-2 text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            ILDS 2016 全文核驗・Ogawa 2017・Duarte 2021・Cardili 2016
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">皮膚病灶臨床評估 × 民眾衛教雙用圖解手冊</h1>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            涵蓋 19 個指定術語＋2 個防混淆必補詞（<span class="font-medium text-[var(--foreground)]">Excoriation</span>、<span class="font-medium text-[var(--foreground)]">Hypertrophic Scar</span>），
+            直接標示<strong class="text-[var(--foreground)]">解剖深度、是否屬於傷口、會不會癒合／留疤、易混淆鑑別</strong>。
+          </p>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="flex flex-col sm:items-end gap-2 shrink-0 no-print">
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-1 bg-[var(--background)]" role="group" aria-label="檢視模式">
+            <button id="btn-mode-doctor" onclick="setMode('doctor')" class="px-3 py-1.5 rounded-md text-xs font-medium transition chip-active">
+              醫師臨床評估視角
+            </button>
+            <button id="btn-mode-patient" onclick="setMode('patient')" class="px-3 py-1.5 rounded-md text-xs font-medium transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+              民眾白話衛教視角
+            </button>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">切換可即時改寫每張圖卡的說明重點</span>
+        </div>
+      </div>
+
+      <!-- Anatomical Legend -->
+      <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+        <span class="font-semibold text-[var(--foreground)]">剖面圖例：</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-sm inline-block border border-[#b87b4b]" style="background:#f3cda8"></span>表皮層 Epidermis</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-sm inline-block border border-[#c98a82]" style="background:#f8d2cd"></span>乳頭／網狀真皮層 Dermis</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-0 border-t-2 border-dashed border-[#b45309] inline-block"></span>網狀真皮閾值（超過＝易留疤／蟹足腫）</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-sm inline-block border border-[#d6b85a]" style="background:#fdf0b8"></span>皮下組織 Subcutis</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-sm inline-block border border-[#3b82f6]" style="background:#bfdbfe"></span>透明液體／水腫</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-sm inline-block border border-[#ca8a04]" style="background:#fef08a"></span>膿液 Pus</span>
+      </div>
+    </header>
+
+    <!-- Primary Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1 no-print" aria-label="功能分頁">
+      <button id="tab-atlas" onclick="switchTab('atlas')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] transition tab-active">
+        全部圖譜（21 剖面圖）
+      </button>
+      <button id="tab-compare" onclick="switchTab('compare')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
+        最易混淆對決圖（7 組）
+      </button>
+      <button id="tab-wound" onclick="switchTab('wound')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
+        傷口判定與癒合總表
+      </button>
+      <button id="tab-clinical" onclick="switchTab('clinical')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
+        臨床評估與紅旗實證
+      </button>
+    </nav>
+
+    <!-- TAB 1: ATLAS -->
+    <section id="panel-atlas" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
+        <div class="flex flex-wrap gap-1.5" id="category-filters">
+          <button onclick="setFilter('all')" data-cat="all" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] chip-active">全部 (21)</button>
+          <button onclick="setFilter('flat')" data-cat="flat" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)]">平的變色 (2)</button>
+          <button onclick="setFilter('solid')" data-cat="solid" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)]">實心凸起 (5)</button>
+          <button onclick="setFilter('fluid')" data-cat="fluid" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)]">裝水／膿 (3)</button>
+          <button onclick="setFilter('wound')" data-cat="wound" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)]">傷口／破皮 (4)</button>
+          <button onclick="setFilter('surface')" data-cat="surface" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)]">表面／抓厚 (3)</button>
+          <button onclick="setFilter('after')" data-cat="after" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)]">萎縮／疤痕 (4)</button>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+            <input id="chk-wound-only" type="checkbox" onchange="renderAtlas()" class="accent-[var(--primary)]" />
+            只看「屬於傷口／易破皮」
+          </label>
+          <input id="search-input" type="search" oninput="renderAtlas()" placeholder="搜尋英文／中文..." class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] w-40 sm:w-48 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+      </div>
+
+      <div id="atlas-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: SIDE-BY-SIDE CONFUSION PAIRS -->
+    <section id="panel-compare" class="hidden space-y-5"></section>
+
+    <!-- TAB 3: WOUND & HEALING MATRIX -->
+    <section id="panel-wound" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <h2 class="text-lg font-bold">「這算傷口嗎？會不會自己癒合？會不會留疤？」一目了然總表</h2>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          核心原則（綜合 <strong class="text-[var(--foreground)]">Nast 2016 ILDS 定義</strong> 與 <strong class="text-[var(--foreground)]">Ogawa 2017 網狀真皮發炎理論</strong>）：
+          只要<strong class="text-[var(--foreground)]">傷口還停在表皮層（Epidermis）</strong>，通常會再生癒合而不留疤；一旦<strong class="text-[var(--foreground)]">突破基底膜傷到真皮層（尤其是網狀真皮層 reticular dermis）</strong>，就需要肉芽與膠原蛋白填補，癒合後便容易形成疤痕甚至蟹足腫。
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse min-w-[780px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2.5 pr-3 font-semibold">術語</th>
+                <th class="py-2.5 pr-3 font-semibold">算傷口嗎？</th>
+                <th class="py-2.5 pr-3 font-semibold">主要波及深度</th>
+                <th class="py-2.5 pr-3 font-semibold">會癒合嗎？</th>
+                <th class="py-2.5 pr-3 font-semibold">會留疤嗎？</th>
+                <th class="py-2.5 font-semibold">處置重點（醫師／衛教）</th>
+              </tr>
+            </thead>
+            <tbody id="wound-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CLINICAL EVALUATION & EVIDENCE -->
+    <section id="panel-clinical" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Duarte 2021 Evidence Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold">ABCDE 臨床實證盲區（Duarte et al., 2021）</h2>
+            <span class="text-xs px-2 py-0.5 rounded-full badge-wound">必看警訊</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            回顧性研究 144 例惡性黑色素瘤（MM；52 例原位癌 36.1%，92 例侵犯性 63.9%，中位 Breslow 厚度 0.5 mm，IQR 0.6 mm）：
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-2.5">
+              <div class="text-lg font-bold text-[var(--error)]">22.9%</div>
+              <div class="text-xs text-[var(--muted-foreground)]">全部 MM 符合<br/>0 項 ABCDE</div>
+            </div>
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-2.5">
+              <div class="text-lg font-bold text-[var(--error)]">34.6%</div>
+              <div class="text-xs text-[var(--muted-foreground)]">原位癌 MM 符合<br/>0 項 ABCDE</div>
+            </div>
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-2.5">
+              <div class="text-lg font-bold text-[var(--warning)]">5.5 mm</div>
+              <div class="text-xs text-[var(--muted-foreground)]">中位直徑<br/>（近半 ≤ 6 mm）</div>
+            </div>
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-2.5">
+              <div class="text-lg font-bold text-[var(--primary)]">60.4%</div>
+              <div class="text-xs text-[var(--muted-foreground)]">醜小鴨徵象<br/>Ugly Duckling</div>
+            </div>
+          </div>
+          <ul class="text-xs space-y-1.5 text-[var(--foreground)] list-disc pl-5">
+            <li><strong>E 變化徵象</strong>：原位癌顯著較少見（32.7% vs. 侵犯性 50.0%, p = 0.044）；非皮膚科人員先懷疑的個案中 E 徵象高達 64.7%（vs. 醫師 37.3%, p = 0.005）。</li>
+            <li><strong>可觸及凸起（Palpability）</strong>：侵犯性 MM 顯著高於原位癌（30/92 vs. 3/52, p &lt; 0.001）——平平的 Macule 仍可能是原位癌，摸得到凸起的色素灶更需警覺。</li>
+            <li><strong>劑量反應</strong>：ABCDE 項數越多，被非皮膚科人員察覺的機率越高（0 項 8% → 5 項 32%，校正後 OR = 1.6，95% CI: 1.2–2.2，p = 0.004）。</li>
+            <li><strong>臨床結論</strong>：單靠 ABCDE 會漏掉早期原位癌！務必搭配<strong>醜小鴨徵象</strong>與<strong>皮膚鏡／轉診皮膚科</strong>。</li>
+          </ul>
+        </div>
+
+        <!-- Ogawa 2017 Reticular Dermis Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold">疤痕與蟹足腫閾值（Ogawa, 2017）</h2>
+            <span class="text-xs px-2 py-0.5 rounded-full badge-healed">病理關鍵</span>
+          </div>
+          <ul class="text-xs space-y-2 text-[var(--foreground)] list-disc pl-5">
+            <li><strong>本質重新定義</strong>：Keloid（蟹足腫）與 Hypertrophic scar（肥厚性疤痕）<strong>不是皮膚腫瘤</strong>，而是<strong>網狀真皮層（reticular dermis）的慢性發炎疾病</strong>。</li>
+            <li><strong>深度閾值</strong>：未傷及網狀真皮層的淺表損傷（如單純 `Erosion`）<strong>絕對不會</strong>形成蟹足腫或肥厚性疤痕。</li>
+            <li><strong>臨床界線</strong>：肥厚性疤痕局限於原傷口範圍內；蟹足腫則向外侵入周圍正常皮膚，病理可見粗大玻璃樣膠原束（keloidal collagen）。</li>
+            <li><strong>促炎因子</strong>：IL-1α、IL-1β、IL-6、TNF-α 在蟹足腫組織中上調，且機械張力與局部刺激會持續惡化發炎。</li>
+            <li><strong>臨床避雷</strong>：對活躍期蟹足腫單純切除而不配合抗發炎／減張處置，極易復發且越長越大。</li>
+          </ul>
+        </div>
+
+        <!-- ILDS 2016 Palpation & Structured Documentation Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3 lg:col-span-2">
+          <h2 class="text-base font-bold">標準化病歷紀錄 checklist（Nast et al., 2016 — ILDS 2016 Glossary）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            ILDS 2016（經兩輪 Delphi 投票，第一輪 46 國、第二輪 34 國醫學會參與）定調 <strong>13 個基礎術語</strong>（不含定義分歧過大的 `Tumor`），建議臨床描述病灶時依序記錄以下 5 維度：
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-bold text-[var(--primary)]">1. 基礎形態＋尺寸</div>
+              <p class="text-[var(--muted-foreground)]">ILDS 以 <strong>1 cm</strong> 為標準分界（註：Cardili 2016 證實 Fitzpatrick 等仍用 0.5 cm）。</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-bold text-[var(--primary)]">2. 顏色與邊界</div>
+              <p class="text-[var(--muted-foreground)]">Well-circumscribed vs. ill-defined；若為 `Ulcer` 須記邊界、基底、周圍組織。</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-bold text-[var(--primary)]">3. 觸診質感 Palpation</div>
+              <p class="text-[var(--muted-foreground)]">Firm（硬實）、Fluctuant（波動＝液化／膿腫）、Mobile vs. Fixed（固定於深層）、Warm（發熱）、Induration（硬化）、Compressible（可壓縮）。</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-bold text-[var(--primary)]">4. 排列與分布</div>
+              <p class="text-[var(--muted-foreground)]">Dermatomal（皮節／皮蛇）、Herpetiform（簇狀水泡）、Annular（環狀）、Flexural vs. Extensor、Köbner 現象。</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-bold text-[var(--primary)]">5. 鱗屑亞型／中醫對應</div>
+              <p class="text-[var(--muted-foreground)]">Silvery（銀白乾癬）、Greasy（油膩脂漏）、Powdery（汗斑）、Gritty（砂紙狀日光角化）、Collarette（領圈狀）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TCM Dual Track Summary -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2.5">
+        <h2 class="text-base font-bold">中醫辨證雙軌銜接（誠實劃分臨床邊界）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold mb-1">風邪客表</div>
+            <p class="text-[var(--muted-foreground)]">對應 <strong>Wheal</strong>（善行而數變、24h內消退）。若伴隨氣道水腫／休克徵象，立即走西醫急診。</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold mb-1">濕熱蘊結</div>
+            <p class="text-[var(--muted-foreground)]">對應 <strong>Vesicle / Pustule / Erosion / 黃色 Crust</strong>。留意繼發性細菌感染或皮節帶狀皰疹需抗病毒藥。</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold mb-1">血虛風燥・肌膚失養</div>
+            <p class="text-[var(--muted-foreground)]">對應 <strong>Fissure / Scale / Lichenification</strong>。著重屏障修護保濕＋止癢斷搔抓循環。</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold mb-1">氣滯血瘀・痰濕凝結</div>
+            <p class="text-[var(--muted-foreground)]">對應 <strong>Nodule / Scar / Keloid</strong>（現代醫學證實為網狀真皮層慢性發炎）。惡性疑慮先西醫切片確診。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer references -->
+    <footer class="text-xs text-[var(--muted-foreground)] border-t border-[var(--card-border)] pt-4 space-y-1">
+      <p class="font-semibold text-[var(--foreground)]">已全文核驗之 4 篇核心文獻：</p>
+      <p>1. <strong>Nast A, et al. (2016)</strong> <em>Br J Dermatol</em> 174:1351–1358. DOI: 10.1111/bjd.14419（ILDS 2016 術語標準全文核驗）</p>
+      <p>2. <strong>Cardili RN, et al. (2016)</strong> <em>An Bras Dermatol</em>. DOI: 10.1590/abd1806-4841.20164931（7 本經典教科書對比全文核驗）</p>
+      <p>3. <strong>Ogawa R (2017)</strong> <em>Int J Mol Sci</em> 18(3):606. DOI: 10.3390/ijms18030606（網狀真皮層慢性發炎與疤痕閾值全文核驗）</p>
+      <p>4. <strong>Duarte AF, et al. (2021)</strong> <em>Eur J Dermatol</em> 31(6):771–778. DOI: 10.1684/ejd.2021.4171（ABCDE 144 例黑色素瘤實證全文核驗）</p>
+    </footer>
+  </div>
+
+  <script>
+    // Skin cross-section SVG generator (260 x 138 crisp vector)
+    function makeSkinSVG(type) {
+      const W = 260, H = 138;
+      // Base layers: Epidermis y=46..66, Papillary Dermis y=66..78, Reticular Dermis y=78..108, Subcutis y=108..134
+      let epiPath = `M 10,50 L 250,50 L 250,68 L 10,68 Z`;
+      let dermPath = `M 10,68 L 250,68 L 250,108 L 10,108 Z`;
+      let subPath = `M 10,108 L 250,108 L 250,132 L 10,132 Z`;
+      let extra = '';
+      let sizeTag = '';
+      let ruler = '';
+
+      const rulerBar = (x1, x2, label) => `
+        <line x1="${x1}" y1="16" x2="${x2}" y2="16" stroke="#475569" stroke-width="1.5"/>
+        <line x1="${x1}" y1="12" x2="${x1}" y2="20" stroke="#475569" stroke-width="1.5"/>
+        <line x1="${x2}" y1="12" x2="${x2}" y2="20" stroke="#475569" stroke-width="1.5"/>
+        <text x="${(x1+x2)/2}" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${label}</text>
+      `;
+
+      switch (type) {
+        case 'macule':
+          extra = `<rect x="108" y="50" width="44" height="10" rx="2" fill="#92400e" opacity="0.82"/>
+                   <text x="130" y="42" text-anchor="middle" font-size="10.5" fill="#64748b">平・摸不出厚度</text>`;
+          ruler = rulerBar(108, 152, '≤ 1 cm');
+          break;
+        case 'patch':
+          extra = `<rect x="52" y="50" width="156" height="10" rx="2" fill="#92400e" opacity="0.72"/>
+                   <text x="130" y="42" text-anchor="middle" font-size="10.5" fill="#64748b">平・大片純變色</text>`;
+          ruler = rulerBar(52, 208, '> 1 cm');
+          break;
+        case 'papule':
+          epiPath = `M 10,50 L 106,50 Q 130,27 154,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<path d="M 109,51 Q 130,31 151,51 L 151,70 Q 130,75 109,70 Z" fill="#dc2626" opacity="0.55"/>`;
+          ruler = rulerBar(106, 154, '≤ 1 cm');
+          break;
+        case 'plaque':
+          epiPath = `M 10,50 L 58,50 Q 64,34 80,34 L 180,34 Q 196,34 202,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<path d="M 62,50 Q 67,38 82,38 L 178,38 Q 193,38 198,50 L 198,74 L 62,74 Z" fill="#dc2626" opacity="0.45"/>
+                   <text x="130" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#7f1d1d">平台狀・寬 &gt; 高</text>`;
+          ruler = rulerBar(58, 202, '> 1 cm');
+          break;
+        case 'nodule':
+          epiPath = `M 10,50 L 82,50 Q 130,24 178,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<ellipse cx="130" cy="88" rx="44" ry="27" fill="#b91c1c" opacity="0.6" stroke="#7f1d1d" stroke-width="1.5"/>
+                   <text x="130" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">深層實心球</text>`;
+          ruler = rulerBar(86, 174, '> 1 cm（深）');
+          break;
+        case 'tumor':
+          epiPath = `M 10,50 L 56,50 Q 130,4 204,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<ellipse cx="130" cy="80" rx="68" ry="44" fill="#991b1b" opacity="0.58" stroke="#7f1d1d" stroke-width="1.5"/>
+                   <text x="130" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">大腫塊（未必惡性）</text>`;
+          ruler = `<text x="130" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f1d1d">非 ILDS 標準詞・尺寸更大</text>`;
+          break;
+        case 'wheal':
+          epiPath = `M 10,50 L 66,50 Q 74,31 94,31 L 166,31 Q 186,31 194,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<path d="M 70,56 Q 78,46 130,46 Q 182,46 190,56 L 190,82 Q 130,86 70,82 Z" fill="#93c5fd" opacity="0.72" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,2"/>
+                   <text x="130" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">真皮水腫 &lt;24h</text>`;
+          ruler = `<text x="130" y="18" text-anchor="middle" font-size="10.5" fill="#1d4ed8" font-weight="700">來去一陣風・表皮無傷</text>`;
+          break;
+        case 'vesicle':
+          epiPath = `M 10,50 L 108,50 Q 130,26 152,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<ellipse cx="130" cy="48" rx="19" ry="13" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+                   <text x="130" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">液</text>`;
+          ruler = rulerBar(108, 152, '≤ 1 cm');
+          break;
+        case 'bulla':
+          epiPath = `M 10,50 L 56,50 Q 130,10 204,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<ellipse cx="130" cy="48" rx="68" ry="20" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+                   <text x="130" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">大量透明／漿液</text>`;
+          ruler = rulerBar(56, 204, '> 1 cm');
+          break;
+        case 'pustule':
+          epiPath = `M 10,50 L 106,50 Q 130,25 154,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<ellipse cx="130" cy="49" rx="20" ry="14" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+                   <circle cx="123" cy="49" r="2.2" fill="#a16207" opacity="0.6"/>
+                   <circle cx="132" cy="46" r="2.5" fill="#a16207" opacity="0.6"/>
+                   <circle cx="138" cy="52" r="1.8" fill="#a16207" opacity="0.6"/>`;
+          ruler = rulerBar(106, 154, '膿液 Pus');
+          break;
+        case 'erosion':
+          epiPath = `M 10,50 L 82,50 L 82,66 Q 130,68 178,66 L 178,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<line x1="84" y1="64" x2="176" y2="64" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+                   <text x="130" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">僅缺表皮・真皮完整</text>`;
+          break;
+        case 'excoriation':
+          epiPath = `M 10,50 L 92,50 L 92,68 L 168,68 L 168,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<path d="M 92,50 L 102,75 Q 130,78 158,75 L 168,50 Z" fill="#fca5a5" opacity="0.65"/>
+                   <path d="M 92,50 L 102,75 Q 130,78 158,75 L 168,50" fill="none" stroke="#b91c1c" stroke-width="2"/>
+                   <text x="130" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">抓傷・表皮＋淺真皮</text>`;
+          break;
+        case 'ulcer':
+          epiPath = `M 10,50 L 76,50 L 76,68 L 184,68 L 184,50 L 250,50 L 250,68 L 10,68 Z`;
+          dermPath = `M 10,68 L 76,68 L 88,99 Q 130,104 172,99 L 184,68 L 250,68 L 250,108 L 10,108 Z`;
+          extra = `<path d="M 76,50 L 88,99 Q 130,104 172,99 L 184,50" fill="none" stroke="#991b1b" stroke-width="2.5"/>
+                   <path d="M 80,68 L 88,98 Q 130,103 172,98 L 180,68 Z" fill="#7f1d1d" opacity="0.22"/>
+                   <text x="130" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">挖入真皮／皮下！</text>`;
+          break;
+        case 'fissure':
+          epiPath = `M 10,50 L 122,50 L 126,68 L 10,68 Z M 138,50 L 250,50 L 250,68 L 134,68 Z`;
+          extra = `<polygon points="122,50 138,50 130,90" fill="#7f1d1d" opacity="0.82"/>
+                   <text x="130" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">線狀裂開・可至真皮</text>`;
+          break;
+        case 'crust':
+          extra = `<path d="M 76,50 Q 95,35 120,40 Q 145,30 165,41 Q 182,42 186,50 Z" fill="#b45309" stroke="#78350f" stroke-width="1.2"/>
+                   <path d="M 88,50 L 174,50" stroke="#dc2626" stroke-width="2.5"/>
+                   <text x="130" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">乾涸組織液／血／膿</text>`;
+          break;
+        case 'scale':
+          extra = `<polygon points="74,48 108,42 104,49" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                   <polygon points="110,47 148,37 146,45" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+                   <polygon points="148,48 188,39 184,48" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                   <polygon points="96,42 128,31 124,39" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+                   <text x="130" y="22" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">角質堆積脫落</text>`;
+          break;
+        case 'lichenification':
+          epiPath = `M 10,50 L 56,50 L 66,38 L 78,46 L 92,36 L 106,45 L 122,36 L 138,45 L 154,36 L 168,45 L 182,36 L 196,44 L 204,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<text x="130" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">表皮增厚・紋路加深</text>
+                   <path d="M 66,38 L 66,68 M 92,36 L 92,68 M 122,36 L 122,68 M 154,36 L 154,68 M 182,36 L 182,68" stroke="#b45309" stroke-width="1" opacity="0.45"/>`;
+          break;
+        case 'atrophy':
+          epiPath = `M 10,50 L 64,50 Q 130,66 196,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<path d="M 66,51 Q 130,65 194,51 L 194,76 Q 130,86 66,76 Z" fill="#f8fafc" opacity="0.35"/>
+                   <text x="130" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">組織變薄・凹陷</text>`;
+          break;
+        case 'scar':
+          extra = `<rect x="98" y="50" width="64" height="44" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" opacity="0.9"/>
+                   <line x1="98" y1="62" x2="162" y2="62" stroke="#94a3b8" stroke-width="1"/>
+                   <line x1="98" y1="74" x2="162" y2="74" stroke="#94a3b8" stroke-width="1"/>
+                   <line x1="98" y1="86" x2="162" y2="86" stroke="#94a3b8" stroke-width="1"/>
+                   <text x="130" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">平淡・守在原範圍</text>`;
+          break;
+        case 'hscar':
+          epiPath = `M 10,50 L 92,50 Q 130,30 168,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<path d="M 94,50 Q 130,32 166,50 L 166,95 L 94,95 Z" fill="#f472b6" opacity="0.58" stroke="#be185d" stroke-width="1.2"/>
+                   <line x1="94" y1="24" x2="94" y2="98" stroke="#be185d" stroke-width="1.2" stroke-dasharray="3,2"/>
+                   <line x1="166" y1="24" x2="166" y2="98" stroke="#be185d" stroke-width="1.2" stroke-dasharray="3,2"/>
+                   <text x="130" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#9d174d">不超過原傷口線</text>`;
+          break;
+        case 'keloid':
+          epiPath = `M 10,50 L 44,50 Q 130,12 216,50 L 250,50 L 250,68 L 10,68 Z`;
+          extra = `<path d="M 46,50 Q 130,16 214,50 L 214,96 Q 130,101 46,96 Z" fill="#e11d48" opacity="0.58" stroke="#9f1239" stroke-width="1.4"/>
+                   <line x1="98" y1="22" x2="98" y2="100" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="3,2"/>
+                   <line x1="162" y1="22" x2="162" y2="100" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="3,2"/>
+                   <text x="130" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">越界擴張！慢性發炎</text>`;
+          break;
+      }
+
+      return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${type} skin cross-section">
+        <rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>
+        <!-- Subcutis -->
+        <path d="${subPath}" fill="#fdf0b8" stroke="#d6b85a" stroke-width="0.8"/>
+        <circle cx="32" cy="120" r="6" fill="#fae596"/><circle cx="58" cy="122" r="5.5" fill="#fae596"/>
+        <circle cx="90" cy="120" r="6.5" fill="#fae596"/><circle cx="128" cy="122" r="6" fill="#fae596"/>
+        <circle cx="164" cy="120" r="6.5" fill="#fae596"/><circle cx="200" cy="122" r="5.5" fill="#fae596"/>
+        <circle cx="230" cy="120" r="6" fill="#fae596"/>
+        <!-- Dermis -->
+        <path d="${dermPath}" fill="#f8d2cd" stroke="#c98a82" stroke-width="0.8"/>
+        <!-- Reticular dermis threshold line -->
+        <line x1="10" y1="78" x2="250" y2="78" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <!-- Epidermis -->
+        <path d="${epiPath}" fill="#f3cda8" stroke="#b87b4b" stroke-width="1.2"/>
+        ${extra}
+        ${ruler}
+        <!-- Subtle layer labels on right -->
+        <text x="246" y="63" text-anchor="end" font-size="8.5" fill="#7c4a21" font-weight="600">表皮</text>
+        <text x="246" y="96" text-anchor="end" font-size="8.5" fill="#8c3b36" font-weight="600">真皮</text>
+        <text x="246" y="126" text-anchor="end" font-size="8.5" fill="#786016" font-weight="600">皮下</text>
+      </svg>`;
+    }
+
+    const LESIONS = [
+      { id:'macule', cat:'flat', en:'Macule', zh:'斑', size:'ILDS ≤ 1 cm（Fitzpatrick 0.5 cm）',
+        woundType:'intact', woundLabel:'非傷口（完整）', isWound:false,
+        depth:'表皮／淺真皮色素或血管', heal:'非傷口，無須「癒合」', scar:'無疤',
+        doctor:'平、不可觸及（nonpalpable）的顏色變化；須記錄直徑、形狀、顏色與邊界。注意早期 MM 原位癌可能僅呈現為 Macule（Duarte 2021：原位癌 34.6% 符合 0 項 ABCDE）。',
+        patient:'像桌上滴到一點醬油，閉眼睛摸不到凸起來。多半是雀斑、小黑痣，但如果長得跟別人不一樣或一直在變，還是給醫師看一下。',
+        confuse:'常與 Patch 混淆（差別只在大小）；也別漏掉它可能是極早期黑色素瘤。',
+        examples:'雀斑、小交界痣、早期日光性小痣、紫斑點' },
+      { id:'patch', cat:'flat', en:'Patch', zh:'片', size:'北美／常見區分 > 1 cm',
+        woundType:'intact', woundLabel:'非傷口（完整）', isWound:false,
+        depth:'表皮／淺真皮色素或血管', heal:'非傷口，視病因消退', scar:'無疤',
+        doctor:'ILDS 2016 註記為北美常用的大面積 Macule 稱呼（> 1 cm）。仍屬 flat、nonpalpable，須注意是否伴隨輕微脫屑（scale）或萎縮。',
+        patient:'像桌布潑到一大灘茶，一樣是平平的摸不到厚度，只是面積比較大。',
+        confuse:'若摸起來「有厚度或有硬化感」，就不能再叫 Patch，應升級成 Plaque！',
+        examples:'白斑、咖啡牛奶斑、大塊肝斑、初期玫瑰糠疹母斑' },
+      { id:'papule', cat:'solid', en:'Papule', zh:'丘疹', size:'ILDS ≤ 1 cm',
+        woundType:'intact', woundLabel:'非傷口（完整）', isWound:false,
+        depth:'表皮或真皮淺層', heal:'消退多不留疤', scar:'低（不抓破則無疤）',
+        doctor:'Elevated, solid, palpable ≤ 1 cm。須記述表面形狀（flat-topped / domed / umbilicated）、顏色、邊界與質地。Duarte 2021 提醒：侵犯性黑色素瘤的可觸及率顯著高於原位癌（30/92 vs. 3/52）。',
+        patient:'摸得到的一顆小芝麻或小綠豆，裡面是實心的沒有水。沒去摳破的話，消掉通常不留疤。',
+        confuse:'常與 Vesicle（裝透明水）或 Pustule（裝膿）混淆；超過 1 cm 就看是寬扁 Plaque 還是深層 Nodule。',
+        examples:'青春痘丘疹、扁平苔癬、蚊咬小包、皮膚贅疣' },
+      { id:'plaque', cat:'solid', en:'Plaque', zh:'斑塊', size:'ILDS > 1 cm',
+        woundType:'intact', woundLabel:'非傷口（完整）', isWound:false,
+        depth:'表皮＋真皮（寬 > 高）', heal:'屬慢性發炎／病灶，非急性傷口', scar:'通常無疤（除非反覆抓破）',
+        doctor:'Circumscribed, palpable > 1 cm，多數隆起呈平台狀；ILDS 2016 特別註明：少數未明顯隆起但可觸及硬化者（如硬皮病 morphoea）也算 Plaque。可由多顆 papule 融合而成。',
+        patient:'像一塊壓扁的鹹餅乾或小台地，寬寬一片、摸得出厚度。很多乾癬或老濕疹就長這樣。',
+        confuse:'常與 Patch（完全摸不到厚度）和 Lichenification（因抓癢產生的紋路增厚）混淆。',
+        examples:'尋常性乾癬、慢性濕疹斑塊、脂漏性角化症' },
+      { id:'nodule', cat:'solid', en:'Nodule', zh:'結節', size:'ILDS > 1 cm（偏深）',
+        woundType:'intact', woundLabel:'非傷口（但深層需評估）', isWound:false,
+        depth:'真皮深層～皮下組織', heal:'視病因（發炎／囊腫／腫瘤）而定', scar:'若破潰或切除則易留疤',
+        doctor:'Solid, palpable > 1 cm，主體在 dermis 與/或 subcutis，可外凸或深埋皮下。觸診必記 Firm/Rubbery/Hard、Mobile vs. Fixed、Warm、Fluctuant（若軟化有波動感須考慮囊腫感染或膿腫）。',
+        patient:'像埋在皮膚底下的一顆貢丸或彈珠，比小丘疹更深、更硬，有時看不太出來但摸起來很明顯。',
+        confuse:'與 Papule（較小較淺）與 Plaque（寬扁較淺）不同，Nodule 的關鍵是「深」！',
+        examples:'結節性紅斑、表皮囊腫、皮膚纖維瘤、結節性黑色素瘤' },
+      { id:'tumor', cat:'solid', en:'Tumor', zh:'腫瘤／腫塊', size:'無統一 ILDS 定義（通常 > 2–3 cm）',
+        woundType:'intact', woundLabel:'非傷口（但須排除惡性）', isWound:false,
+        depth:'真皮深層～皮下組織', heal:'不會自行癒合（視良惡性處置）', scar:'依處置方式決定',
+        doctor:'⚠️ ILDS 2016 未將 Tumor 列入 13 個基礎術語，主因各國教科書定義差異過大。臨床上僅指「塊頭較大的實體病灶」，不預設良惡性，但務必評估邊界、固定度與生長速度。',
+        patient:'「Tumor」在皮膚科只是形容「比較大顆」，不等於癌症！大顆脂肪瘤或粉瘤也叫腫瘤，但一定不能自己放著不管。',
+        confuse:'民眾最容易看到 Tumor 就嚇到以為是惡性癌；反過來也不能因為軟軟不痛就輕忽惡性軟組織腫瘤。',
+        examples:'大型脂肪瘤、大型囊腫、基底細胞癌、鱗狀細胞癌' },
+      { id:'wheal', cat:'solid', en:'Wheal (Weal)', zh:'風團／膨疹', size:'尺寸不定（暫時性）',
+        woundType:'intact', woundLabel:'非傷口（暫時水腫）', isWound:false,
+        depth:'真皮水腫 Dermal oedema', heal:'通常 24h 內自行消退', scar:'無疤、無表皮變化',
+        doctor:'ILDS 2016 拼作 Weal；由 dermal oedema 造成的暫時性隆起，常呈「中央蒼白、周圍紅暈（pale centrally with erythematous rim）」，無表面變化（no surface changes）。🚨須評估是否合併血管性水腫／氣道症狀。',
+        patient:'像被竹竿抽一下浮起來的粉粿，常常不到一天就自己搬家不見了！這就是典型的蕁麻疹（風疹塊）。',
+        confuse:'若「同一個紅塊」定在原地超過 24 小時還不消、或消退留瘀青，就不是單純蕁麻疹，要懷疑蕁麻疹性血管炎！',
+        examples:'急性／慢性蕁麻疹、皮膚劃紋症' },
+      { id:'vesicle', cat:'fluid', en:'Vesicle', zh:'小水泡', size:'ILDS ≤ 1 cm',
+        woundType:'potential', woundLabel:'易破成傷口', isWound:true,
+        depth:'表皮內或表皮下', heal:'未破可吸收；破後變 Erosion', scar:'通常無疤（除非感染抓深）',
+        doctor:'Circumscribed liquid-filled lesion ≤ 1 cm（clear / serous / haemorrhagic）。注意排列方式：Grouped/Herpetiform＝單純皰疹，Dermatomal＝帶狀皰疹。',
+        patient:'像一顆裝透明水的迷你水晶餃或露珠，破掉就變成淺破皮，很容易感染，千萬不要手癢去戳破它！',
+        confuse:'與 Bulla（> 1 cm）以尺寸區分；若液體變黃白混濁，則改稱 Pustule。',
+        examples:'汗皰疹、單純皰疹、帶狀皰疹（皮蛇）、水痘' },
+      { id:'bulla', cat:'fluid', en:'Bulla', zh:'大水泡', size:'ILDS > 1 cm',
+        woundType:'potential', woundLabel:'高風險・易破成大傷口', isWound:true,
+        depth:'表皮內或表皮下', heal:'視成因（燙傷／自體免疫）；破後成大片 Erosion', scar:'淺層多無疤，深二度以上會留疤',
+        doctor:'Circumscribed liquid-filled lesion > 1 cm。須評估 Nikolsky sign、黏膜侵犯（口腔／眼／生殖器）與全身症狀，排除天皰瘡／類天皰瘡或 SJS/TEN。',
+        patient:'一整袋裝水的大水球！走路摩擦或燙傷都會長。若是「莫名全身冒出大水泡＋發燒或嘴巴破」，一定要立刻衝急診！',
+        confuse:'與 Vesicle 只差在 1 cm 尺寸；但臨床警訊與傷口照護面積差距很大。',
+        examples:'磨腳大水泡、二度燙傷、類天皰瘡、大水泡型膿痂疹' },
+      { id:'pustule', cat:'fluid', en:'Pustule', zh:'膿皰', size:'尺寸不定（多偏小）',
+        woundType:'potential', woundLabel:'發炎感染型・易破', isWound:true,
+        depth:'表皮內或毛囊口', heal:'需控制發炎／感染，排膿後結痂', scar:'硬擠易傷真皮 → 留凹疤或色素沉澱',
+        doctor:'Circumscribed lesion containing pus（未必都是細菌感染！如膿皰型乾癬為無菌性膿皰）。須區分毛囊性（follicular） vs. 非毛囊性。',
+        patient:'跟小水泡長得像，但裡面裝的不是清水，是黃白色的「濃湯（膿）」。硬擠很容易把細菌往深處推，甚至留坑洞！',
+        confuse:'並非所有膿皰都是細菌感染（像乾癬也會長無菌膿皰），不可只靠肉眼決定用抗生素。',
+        examples:'化膿性青春痘、毛囊炎、膿痂疹、膿皰型乾癬' },
+      { id:'erosion', cat:'wound', en:'Erosion', zh:'糜爛（淺破皮）', size:'尺寸不定',
+        woundType:'wound', woundLabel:'開放性傷口（淺層）', isWound:true,
+        depth:'僅缺部分或全部表皮（Epidermis）', heal:'✅ 可再生癒合（較快）', scar:'通常不留疤',
+        doctor:'ILDS 2016：Loss of either a portion of or the entire epidermis。常見於水泡頂部脫落後（如 bullous impetigo）。濕潤乾淨照護即可快速上皮化。',
+        patient:'像水泥地只刮掉一層薄漆，紅紅濕濕的但沒有挖到很深。顧好清潔跟保濕，通常很快就能長回新皮、不太留疤。',
+        confuse:'最常與 Ulcer 混淆！差在「有沒有傷到真皮層」——Erosion 不留疤，Ulcer 常留疤。',
+        examples:'水泡破後的創面、表淺擦傷、嚴重對磨疹破皮' },
+      { id:'excoriation', cat:'wound', en:'Excoriation', zh:'抓痕／表淺剝脫', size:'線狀或點狀（ILDS 加補必認）',
+        woundType:'wound', woundLabel:'開放性傷口（外力抓傷）', isWound:true,
+        depth:'缺表皮＋部分真皮（Dermis）', heal:'✅ 會癒合（但若反覆抓會慢性化）', scar:'淺者無疤，深者或感染可留疤／色素沉澱',
+        doctor:'ILDS 2016 正式列入 13 個基礎術語！定義：Loss of the epidermis AND a portion of the dermis due to scratching or exogenous injury（常呈 linear 或 punctate）。',
+        patient:'這是「指甲抓出來的傷口」——比單純破皮再深一點點，所以常會滲血結小血痂。不先止癢，會一直重演。',
+        confuse:'與 Erosion（多由水泡破／病變造成，僅表皮）不同，Excoriation 有外力抓痕且傷及部分真皮。',
+        examples:'異位性皮膚炎抓痕、疥瘡／蚊咬抓破皮' },
+      { id:'ulcer', cat:'wound', en:'Ulcer', zh:'潰瘍（深挖坑）', size:'尺寸不定（需量深寬）',
+        woundType:'wound', woundLabel:'開放性傷口（深層！）', isWound:true,
+        depth:'全層表皮＋至少部分真皮（可至皮下）', heal:'⚠️ 視病因與循環，慢性者難癒合', scar:'幾乎一定會留疤',
+        doctor:'ILDS 2016 要求必記：size、shape、depth、border、base、surrounding tissue！超過 2–4 週不癒合者，必排查血管（靜脈／動脈）、糖尿病神經病變、感染、壓瘡或皮膚惡性腫瘤。',
+        patient:'像馬路整個挖出一個大坑洞，傷到真皮層以下了！絕對不要自己貼來路不明的草藥膏，久不癒合一定要找專科揪出原因。',
+        confuse:'最容易被誤當成普通破皮（Erosion），結果延誤治療導致壞死或蜂窩性組織炎。',
+        examples:'糖尿病足潰瘍、靜脈潰瘍、壓瘡、壞死性感染' },
+      { id:'fissure', cat:'wound', en:'Fissure', zh:'皸裂（裂口）', size:'線狀裂痕',
+        woundType:'wound', woundLabel:'開放性傷口（線狀）', isWound:true,
+        depth:'角質層線狀斷裂，可延伸至真皮', heal:'✅ 需厚保濕＋避免刺激才易合', scar:'淺者無疤，深裂至真皮可留細疤',
+        doctor:'ILDS 2016 Table 3：Linear disruption of stratum corneum; may extend into the dermis。常見於掌蹠角質厚、乾燥或反覆摩擦彎曲處，易造成疼痛與繼發感染。',
+        patient:'像乾掉的稻田裂開一條縫，碰到水或肥皂痛得像被紙割到！單擦乳液不夠，要靠厚重的凡士林／修護膏封住。',
+        confuse:'常與線狀抓痕（Excoriation）搞混——Fissure 是皮膚自己乾硬裂開的，Excoriation 是指甲抓的。',
+        examples:'冬季腳跟皸裂、富貴手、口角炎（angular cheilitis）' },
+      { id:'crust', cat:'surface', en:'Crust', zh:'結痂（痂皮）', size:'依底層傷口',
+        woundType:'potential', woundLabel:'傷口保護蓋（底下可能有傷）', isWound:false,
+        depth:'覆蓋於表皮表面', heal:'底層癒合後會自然脫落', scar:'視底下是 Erosion 還是 Ulcer',
+        doctor:'Dried serum, blood or pus on the surface of the skin。蜜黃色厚痂（honey-coloured crust）強烈提示膿痂疹（impetigo）。必要時需溫和評估底下是否藏有活動性潰瘍或感染。',
+        patient:'像傷口流出的湯汁、血或膿乾掉結成的「硬鍋巴」，它其實是身體自己的 OK 繃，別手賤一直摳掉！',
+        confuse:'常與 Scale 混淆：Crust 是「液體乾掉」（硬、黃／紅褐／暗黑）；Scale 是「角質片脫落」（乾、白／銀／油）。',
+        examples:'擦傷血痂、抓破滲液黃痂、蜜黃色膿痂疹' },
+      { id:'scale', cat:'surface', en:'Scale', zh:'鱗屑（皮屑）', size:'片狀／粉狀／領圈狀',
+        woundType:'intact', woundLabel:'非傷口（角質堆積）', isWound:false,
+        depth:'表皮角質層 Stratum corneum', heal:'調整更新速度／保濕後改善', scar:'無疤',
+        doctor:'Visible accumulation of keratin。ILDS 2016 細分 6 亞型：Silvery（乾癬）、Powdery（汗斑）、Greasy（脂漏）、Gritty（日光性角化）、Polygonal（魚鱗癬）、Collarette（玫瑰糠疹／消退毛囊炎）。',
+        patient:'像魚鱗片或乾掉的雪花，代表表皮更新太快、太乾或有黴菌在鬧。看它長什麼樣子（銀白、油膩、粉狀）常常就能猜到一半原因。',
+        confuse:'與 Crust（乾涸液體）不同，Scale 摸起來是乾燥脫落的角質片。',
+        examples:'頭皮屑、乾癬銀白屑、香港腳脫皮、脂漏性皮膚炎' },
+      { id:'lichenification', cat:'surface', en:'Lichenification', zh:'苔蘚化（大象皮）', size:'區塊狀增厚',
+        woundType:'intact', woundLabel:'非傷口（慢性抓厚）', isWound:false,
+        depth:'表皮棘層增厚＋紋路加深', heal:'需中斷「癢—抓循環」數週～數月才會軟化', scar:'通常無永久疤，但易色素沉澱',
+        doctor:'ILDS 2016 Table 3：Accentuation of skin markings, often due to rubbing。屬於慢性的搔抓適應變化，若合併抓破則同時出現 Excoriation。',
+        patient:'反覆越癢越抓、越抓越厚，最後皮膚紋路變深、摸起來像老樹皮或大象皮！重點不是狂擦保濕，是要先把「癢」斷掉。',
+        confuse:'與 Plaque 容易重疊：Lichenification 特徵是「正常皮膚格子紋路變得非常明顯」（accentuated skin markings）。',
+        examples:'慢性單純性苔蘚（神經性皮炎）、慢性異位性皮膚炎' },
+      { id:'atrophy', cat:'after', en:'Atrophy', zh:'萎縮（變薄凹陷）', size:'尺寸不定',
+        woundType:'intact', woundLabel:'非傷口（組織變薄・脆弱）', isWound:false,
+        depth:'表皮／真皮／皮下（分三型）', heal:'真皮萎縮多難完全逆轉', scar:'皮膚易受創裂傷',
+        doctor:'ILDS 2016 Table 2 依深度分為 Epidermal（如硬化性苔蘚）、Dermal（如 anetoderma／妊娠紋 Stria）、Subcutaneous（如脂肪萎縮，常見於類固醇注射後）。',
+        patient:'像衣服磨到變薄透光、或路面微微塌陷下去，皺巴巴的而且特別容易一刮就破皮。外用強效類固醇擦太久也會變這樣。',
+        confuse:'有時看起來平平發亮會被誤認成 Scar，但 Atrophy 是「組織變少變薄」，而多數增生疤痕是「膠原變多變厚」。',
+        examples:'妊娠紋／生長紋、類固醇濫用後薄皮、硬化性苔蘚' },
+      { id:'scar', cat:'after', en:'Scar', zh:'一般疤痕', size:'限於原傷口內',
+        woundType:'healed', woundLabel:'癒合後產物', isWound:false,
+        depth:'真皮層修復組織', heal:'已完成癒合（持續塑形 6–12 個月）', scar:'本身即是疤痕',
+        doctor:'當傷口突破基底膜傷及真皮層後形成的纖維修復組織。正常成熟疤痕多平坦、色淡、質地軟化且不超出原傷口範圍。',
+        patient:'像馬路補過柏油的痕跡，代表傷口已經「修好完工」了！只要乖乖待在原範圍內、慢慢變軟變淡，就是正常疤痕。',
+        confuse:'一般疤痕 vs. 肥厚性疤痕 vs. 蟹足腫，差別就在「有沒有鼓起來」跟「有沒有爬出原傷口邊界」！',
+        examples:'手術線狀疤、深擦傷癒合疤' },
+      { id:'hscar', cat:'after', en:'Hypertrophic Scar', zh:'肥厚性疤痕（防混淆必補）', size:'凸起，但不超過原傷口線',
+        woundType:'healed', woundLabel:'癒合後產物（過度發炎）', isWound:false,
+        depth:'網狀真皮層（Reticular dermis）', heal:'部分可隨時間變平軟化', scar:'凸紅硬，但局限於原傷口內',
+        doctor:'Ogawa 2017：與蟹足腫同屬網狀真皮層慢性發炎（IL-1α/β、IL-6、TNF-α 上調），差別在肥厚性疤痕「不會侵入原傷口邊界外的正常皮膚」，且膠原蛋白束較少呈典型 keloidal collagen。',
+        patient:'補柏油補得太厚鼓起來了，紅紅硬硬會癢，但至少「還守規矩沒滿到隔壁車道」！時間久了有機會慢慢消平一點。',
+        confuse:'最常與 Keloid 混淆！記得拿筆畫出「當初傷口的邊界」看有沒有爬出去。',
+        examples:'關節張力處手術疤、燒燙傷增生疤' },
+      { id:'keloid', cat:'after', en:'Keloid', zh:'蟹足腫', size:'侵入原傷口範圍外！',
+        woundType:'healed', woundLabel:'慢性發炎性病理疤痕', isWound:false,
+        depth:'網狀真皮層（Reticular dermis）', heal:'不會自行消退，反易持續擴張', scar:'病理性增生・越界長',
+        doctor:'Ogawa 2017：明確指出「蟹足腫不是皮膚腫瘤，而是網狀真皮層的慢性發炎」。未傷及網狀真皮層者絕不會長！切忌單純切除而不併用抗發炎／減張療法，否則極易擴大復發。',
+        patient:'補柏油補到失控，一路爬出原本傷口範圍、像螃蟹腳一樣擴張！不要自己找地方割掉，沒配合抑制發炎往往越割越大顆。',
+        confuse:'與肥厚性疤痕最大分水嶺＝「有沒有爬出原傷口邊界」；也不等於惡性腫瘤。',
+        examples:'耳洞蟹足腫、剖腹產疤痕擴張、前胸肩背痘疤蟹足腫' }
+    ];
+
+    const COMPARE_PAIRS = [
+      { title:'組 1｜平平的純變色：大小差別', ids:['macule','patch'], diff:'兩者都「完全摸不到厚度」（nonpalpable）。ILDS 2016 以 <strong>1 cm</strong>（Fitzpatrick 教科書用 0.5 cm）區分 Macule 與 Patch。只要摸得出凸起或硬化，就立刻改叫 Papule / Plaque。' },
+      { title:'組 2｜實心凸起四兄弟：大小 × 深度', ids:['papule','plaque','nodule','tumor'], diff:'Papule（≤1 cm，淺）；Plaque（>1 cm，寬扁平台）；Nodule（>1 cm，<strong>主體深在真皮或皮下</strong>）；Tumor（非 ILDS 基礎詞，體積更大、不代表惡性但須評估）。' },
+      { title:'組 3｜液體家族：透明小／大水泡 vs. 膿', ids:['vesicle','bulla','pustule'], diff:'Vesicle（≤1 cm 透明液）vs. Bulla（>1 cm 透明液）；Pustule 則是裡面裝<strong>膿（Pus）</strong>，注意乾癬也可能產生無菌性膿皰！' },
+      { title:'組 4｜傷口深度大對決：最影響「留不留疤」！', ids:['erosion','excoriation','ulcer','fissure'], diff:'<strong>Erosion</strong> 只缺表皮（多無疤）；<strong>Excoriation</strong> 外力抓破至淺真皮；<strong>Ulcer</strong> 全層表皮＋真皮以下（常留疤且須查血管／糖尿病／惡性）；<strong>Fissure</strong> 為乾硬線狀裂口。' },
+      { title:'組 5｜表面蓋什麼：乾液體 vs. 角質片', ids:['crust','scale'], diff:'<strong>Crust（結痂）</strong>是血清／血／膿乾掉（硬、黃或褐紅，蜜黃色要想到膿痂疹）；<strong>Scale（鱗屑）</strong>是乾燥或油膩的角質片脫落。' },
+      { title:'組 6｜慢性抓厚 vs. 原發斑塊', ids:['lichenification','plaque'], diff:'<strong>Lichenification</strong> 最大線索是「皮膚原本的格子紋路大幅加深」，為反覆搔抓結果；<strong>Plaque</strong> 為原發病灶隆起或硬化（>1 cm）。' },
+      { title:'組 7｜病理疤痕兩兄弟：有沒有「越界」？', ids:['scar','hscar','keloid'], diff:'依 <strong>Ogawa 2017</strong>，只有傷及<strong>網狀真皮層</strong>才會長肥厚性疤痕與蟹足腫。<strong>一般疤</strong>平坦守界；<strong>肥厚性疤痕</strong>凸起但守界；<strong>蟹足腫</strong>則直接爬出原傷口邊界！' }
+    ];
+
+    let currentMode = 'doctor';
+    let currentFilter = 'all';
+
+    function badgeClass(type) {
+      if (type === 'wound') return 'badge-wound';
+      if (type === 'potential') return 'badge-potential';
+      if (type === 'healed') return 'badge-healed';
+      return 'badge-intact';
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('btn-mode-doctor').className = 'px-3 py-1.5 rounded-md text-xs font-medium transition ' + (mode==='doctor' ? 'chip-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      document.getElementById('btn-mode-patient').className = 'px-3 py-1.5 rounded-md text-xs font-medium transition ' + (mode==='patient' ? 'chip-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      renderAtlas();
+    }
+
+    function switchTab(tab) {
+      ['atlas','compare','wound','clinical'].forEach(t => {
+        document.getElementById('panel-'+t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-'+t);
+        btn.className = 'px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] transition ' + (t === tab ? 'tab-active' : 'bg-[var(--card)] text-[var(--foreground)]');
+      });
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(el => {
+        const active = el.dataset.cat === cat;
+        el.className = 'filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] ' + (active ? 'chip-active' : 'bg-[var(--background)]');
+      });
+      renderAtlas();
+    }
+
+    function renderAtlas() {
+      const woundOnly = document.getElementById('chk-wound-only').checked;
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = LESIONS.filter(item => {
+        if (currentFilter !== 'all' && item.cat !== currentFilter) return false;
+        if (woundOnly && !item.isWound) return false;
+        if (q && !(item.en.toLowerCase().includes(q) || item.zh.includes(q) || item.examples.includes(q))) return false;
+        return true;
+      });
+      const grid = document.getElementById('atlas-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-[var(--muted-foreground)]">找不到符合條件的病灶，請清除搜尋或切換分類。</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+          <div class="p-3.5 pb-2 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <h3 class="text-base font-bold leading-snug">${item.en}</h3>
+                <span class="text-sm font-medium text-[var(--primary)]">${item.zh}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${item.size}</p>
+            </div>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${badgeClass(item.woundType)}">${item.woundLabel}</span>
+          </div>
+          <div class="px-3.5 svg-box">
+            <div class="border border-[var(--card-border)] rounded-lg overflow-hidden">${makeSkinSVG(item.id)}</div>
+          </div>
+          <div class="p-3.5 space-y-2.5 text-xs flex-1 flex flex-col">
+            <p class="leading-relaxed text-[var(--foreground)]">${currentMode === 'doctor' ? item.doctor : item.patient}</p>
+            <div class="mt-auto pt-2.5 border-t border-[var(--card-border)] space-y-1">
+              <div><span class="font-semibold text-[var(--muted-foreground)]">深度：</span>${item.depth}</div>
+              <div><span class="font-semibold text-[var(--muted-foreground)]">癒合／留疤：</span>${item.heal}；${item.scar}</div>
+              <div><span class="font-semibold text-[var(--warning)]">防混淆：</span>${item.confuse}</div>
+              <div><span class="font-semibold text-[var(--muted-foreground)]">常見例：</span>${item.examples}</div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCompare() {
+      const container = document.getElementById('panel-compare');
+      const colsMap = { 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' };
+      container.innerHTML = COMPARE_PAIRS.map(p => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold">${p.title}</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${p.diff}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 ${colsMap[p.ids.length] || 'lg:grid-cols-3'} gap-3">
+            ${p.ids.map(id => {
+              const item = LESIONS.find(x => x.id === id);
+              return `
+                <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold">${item.en} <span class="text-[var(--primary)]">${item.zh}</span></span>
+                    <span class="text-xs px-1.5 py-0.5 rounded-full ${badgeClass(item.woundType)}">${item.woundLabel.split('（')[0]}</span>
+                  </div>
+                  <div class="svg-box border border-[var(--card-border)] rounded-md overflow-hidden">${makeSkinSVG(id)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">留疤：${item.scar}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderWoundTable() {
+      const tbody = document.getElementById('wound-table-body');
+      tbody.innerHTML = LESIONS.map(item => `
+        <tr class="hover:bg-[var(--background)]/60">
+          <td class="py-2.5 pr-3 font-medium whitespace-nowrap">${item.en} <span class="text-[var(--muted-foreground)]">${item.zh}</span></td>
+          <td class="py-2.5 pr-3 whitespace-nowrap"><span class="text-xs px-2 py-0.5 rounded-full ${badgeClass(item.woundType)}">${item.woundLabel}</span></td>
+          <td class="py-2.5 pr-3">${item.depth}</td>
+          <td class="py-2.5 pr-3">${item.heal}</td>
+          <td class="py-2.5 pr-3">${item.scar}</td>
+          <td class="py-2.5 text-xs text-[var(--muted-foreground)]">${item.confuse}</td>
+        </tr>
+      `).join('');
+    }
+
+    renderAtlas();
+    renderCompare();
+    renderWoundTable();
+  </script>
+</body>
+</html>
